@@ -109,7 +109,6 @@
   object-fit: contain;
   display: block;
   border-radius: 8px;
-  margin: 0 auto;
   
   
   
@@ -143,7 +142,7 @@
 .modal__close-button_type-image {
   position: absolute;
   top: 24px;
-  right: 185px;
+  right: 395px;
   background: none;
   height: 40px;
   width: 40px;
