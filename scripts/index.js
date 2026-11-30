@@ -1,42 +1,45 @@
 const initialCards = [
   {
-  name: "Val Thorens",
-  link: "https://practicum-content.s3.us-west-1.amazonaws.com/software-engineer/spots/1-photo-by-moritz-feldmann-from-pexels.jpg"
+    name: "Val Thorens",
+    link: "https://practicum-content.s3.us-west-1.amazonaws.com/software-engineer/spots/1-photo-by-moritz-feldmann-from-pexels.jpg",
   },
   {
-  name: "Restaurant terrace",
-  link: "https://practicum-content.s3.us-west-1.amazonaws.com/software-engineer/spots/2-photo-by-ceiline-from-pexels.jpg"
+    name: "Restaurant terrace",
+    link: "https://practicum-content.s3.us-west-1.amazonaws.com/software-engineer/spots/2-photo-by-ceiline-from-pexels.jpg",
   },
   {
-  name: "An outdoor cafe",
-  link: "https://practicum-content.s3.us-west-1.amazonaws.com/software-engineer/spots/3-photo-by-tubanur-dogan-from-pexels.jpg"
+    name: "An outdoor cafe",
+    link: "https://practicum-content.s3.us-west-1.amazonaws.com/software-engineer/spots/3-photo-by-tubanur-dogan-from-pexels.jpg",
   },
   {
-  name: "A very long bridge, over the forest and through the trees",
-  link: "https://practicum-content.s3.us-west-1.amazonaws.com/software-engineer/spots/4-photo-by-maurice-laschet-from-pexels.jpg"
+    name: "A very long bridge, over the forest and through the trees",
+    link: "https://practicum-content.s3.us-west-1.amazonaws.com/software-engineer/spots/4-photo-by-maurice-laschet-from-pexels.jpg",
   },
   {
-  name: "Tunnel with morning light",
-  link: "https://practicum-content.s3.us-west-1.amazonaws.com/software-engineer/spots/5-photo-by-van-anh-nguyen-from-pexels.jpg"
+    name: "Tunnel with morning light",
+    link: "https://practicum-content.s3.us-west-1.amazonaws.com/software-engineer/spots/5-photo-by-van-anh-nguyen-from-pexels.jpg",
   },
   {
-  name: "Mountain house",
-  link: "https://practicum-content.s3.us-west-1.amazonaws.com/software-engineer/spots/6-photo-by-moritz-feldmann-from-pexels.jpg"
-  }
+    name: "Mountain house",
+    link: "https://practicum-content.s3.us-west-1.amazonaws.com/software-engineer/spots/6-photo-by-moritz-feldmann-from-pexels.jpg",
+  },
 ];
 
 let openedModal = null;
 
 const enlargePictureModal = document.querySelector("#enlarge-picture-modal");
 
-const closeButtonTypeImage = enlargePictureModal.querySelector(".modal__close-button_type-image");
+const closeButtonTypeImage = enlargePictureModal.querySelector(
+  ".modal__close-button_type-image",
+);
 
 const modalCardImage = enlargePictureModal.querySelector(".modal__card-image");
 
-const modalCardTitle = enlargePictureModal.querySelector(".modal__card-title")
+const modalCardTitle = enlargePictureModal.querySelector(".modal__card-title");
 
-const cardTemplate = document.querySelector("#cardTemplate").content.querySelector(".card");
-
+const cardTemplate = document
+  .querySelector("#cardTemplate")
+  .content.querySelector(".card");
 
 const editProfileButton = document.querySelector(".profile__edit-button");
 
@@ -54,20 +57,24 @@ const newPostCloseButton = newPostModal.querySelector(".modal__close-button");
 const newPostForm = newPostModal.querySelector(".modal__form");
 
 const newPostCardImageInput = newPostModal.querySelector("#card-image-input");
-const newPostCardCaptionInput = newPostModal.querySelector("#card-caption-input");
-const editProfileNameInput = editProfileModal.querySelector("#profile-name-input");
-const editProfileDescriptionInput = editProfileModal.querySelector("#profile-description-input");
+const newPostCardCaptionInput = newPostModal.querySelector(
+  "#card-caption-input",
+);
+const editProfileNameInput = editProfileModal.querySelector(
+  "#profile-name-input",
+);
+const editProfileDescriptionInput = editProfileModal.querySelector(
+  "#profile-description-input",
+);
 
 const profileNameEl = document.querySelector(".profile__name");
 
 const profileDescriptionEl = document.querySelector(".profile__description");
 
-const cardList = document.querySelector (".cards__list");
+const cardList = document.querySelector(".cards__list");
 
-const elementSubmitButton = newPostModal.querySelector(".modal__submit-button");
-
-
-
+const elementSubmitButton = newPostModal.querySelector(
+  ".modal__submit-button");
 
 function getCardElement(data) {
   const cardElement = cardTemplate.cloneNode(true);
@@ -75,25 +82,23 @@ function getCardElement(data) {
   const cardImage = cardElement.querySelector(".card__image");
   const cardLikeButton = cardElement.querySelector(".card__like-button");
   const cardTrashButton = cardElement.querySelector(".card__trash-button");
-  cardLikeButton.addEventListener("click", handleLikeButtonClick); 
+  cardLikeButton.addEventListener("click", handleLikeButtonClick);
   cardTrashButton.addEventListener("click", handleTrashButtonClick);
   cardImage.addEventListener("click", handleCardImageClick);
   cardTitle.textContent = data.name;
   cardImage.src = data.link;
   cardImage.alt = data.name;
-
-  return cardElement;
-
-
-
-
-}
+  return cardElement;}
 
 function handleCardImageClick(evt) {
-const enlargeCardPicture = evt.target;
-modalCardTitle.textContent = enlargeCardPicture.closest(".card").querySelector(".card__title").textContent;
-modalCardImage.src = enlargeCardPicture.closest(".card").querySelector(".card__image").src;
-modalCardImage.alt = modalCardTitle.textContent;
+  const enlargeCardPicture = evt.target;
+  modalCardTitle.textContent = enlargeCardPicture
+    .closest(".card")
+    .querySelector(".card__title").textContent;
+  modalCardImage.src = enlargeCardPicture
+    .closest(".card")
+    .querySelector(".card__image").src;
+  modalCardImage.alt = modalCardTitle.textContent;
   openModal(enlargePictureModal);
 }
 
@@ -102,58 +107,69 @@ function handleTrashButtonClick(evt) {
   card.remove();
 }
 
+function handleEscapeKey(evt) 
+  {
+  if (openedModal !== null && evt.key === "Escape") {
+    closeModal(openedModal);
+  }
+}
+
+function handleOverlayClick(evt) {
+  if (evt.target === openedModal) {
+    closeModal(openedModal);
+  }
+
+}
+
 function handleLikeButtonClick(evt) {
-evt.target.classList.toggle("card__like-button_liked");
-};
+  evt.target.classList.toggle("card__like-button_liked");
+}
 
 function openModal(modal) {
   modal.classList.add("modal_is-opened");
   openedModal = modal;
+ document.addEventListener("keydown", handleEscapeKey)
+
+document.addEventListener("click", handleOverlayClick)
+
+
 }
 
 function closeModal(modal) {
   modal.classList.remove("modal_is-opened");
   openedModal = null;
+document.removeEventListener("keydown", handleEscapeKey)
+
+document.removeEventListener("click", handleOverlayClick )
 }
 
 function handleNewPostSubmit(evt) {
   evt.preventDefault();
-  const newCard = { name: newPostCardCaptionInput.value, link: newPostCardImageInput.value };
+  const newCard = {
+    name: newPostCardCaptionInput.value,
+    link: newPostCardImageInput.value,
+  };
   const card = getCardElement(newCard);
   cardList.prepend(card);
   evt.target.reset();
-  disableButton(elementSubmitButton,settings);
- 
+  disableButton(elementSubmitButton, settings);
 
   closeModal(newPostModal);
 }
-newPostForm.addEventListener("submit",handleNewPostSubmit);
+newPostForm.addEventListener("submit", handleNewPostSubmit);
 
-
-closeButtonTypeImage.addEventListener("click",function()  { 
-  closeModal(enlargePictureModal); 
-});
-
-document.addEventListener("keydown", function(evt) 
-{   
-  if (openedModal !==null && evt.key === "Escape") {
-    closeModal(openedModal);
-  }
- });
-
-
- document.addEventListener("click", function(evt) {
-  if (evt.target === openedModal) {
-    closeModal(openedModal);
-  }
-});
+closeButtonTypeImage.addEventListener("click", function () {
+  closeModal(enlargePictureModal);});
 
 
 editProfileButton.addEventListener("click", function () {
   editProfileNameInput.value = profileNameEl.textContent;
   editProfileDescriptionInput.value = profileDescriptionEl.textContent;
   //optional , i hope it works
-resetValidation(editProfileForm,[editProfileNameInput,editProfileDescriptionInput])
+  resetValidation(editProfileForm, [
+    editProfileNameInput,
+    editProfileDescriptionInput,
+  ]);
   openModal(editProfileModal);
 });
 
@@ -179,8 +195,6 @@ function handleEditProfileSubmit(evt) {
 }
 editProfileForm.addEventListener("submit", handleEditProfileSubmit);
 
-initialCards.forEach(function(item) {
+initialCards.forEach(function (item) {
   const card = getCardElement(item);
-  cardList.prepend(card);
-
-});
+  cardList.prepend(card);});

@@ -15,26 +15,26 @@ const settings = {
 
 
 
-const showInputError = (formEl, inputElement, errorMessage) => {
+const showInputError = (formEl, inputElement, errorMessage,config) => {
     const errorMessageID = inputElement.id + "-error";
     const errorMessageEl = document.querySelector("#"+ errorMessageID);
     errorMessageEl.textContent = errorMessage;
-    inputElement.classList.add("modal__input_type_error");
+    inputElement.classList.add(config.inputErrorClass);
     
 };
-const hideInputError = (formEl, inputElement) => {
+const hideInputError = (formEl, inputElement,config) => {
     const errorMessageID = inputElement.id + "-error";
     const errorMessageEl = document.querySelector("#"+ errorMessageID);
     errorMessageEl.textContent = "";
-    inputElement.classList.remove("modal__input_type_error");
+    inputElement.classList.remove(config.inputErrorClass);
     
 };
 
-const checkInputValidity = (formEl, inputElement) => {
+const checkInputValidity = (formEl, inputElement,errorMessage,config) => {
 if (!inputElement.validity.valid) {
-    showInputError(formEl,inputElement, inputElement.validationMessage);
+    showInputError(formEl,inputElement, inputElement.validationMessage,config);
 } else {
-    hideInputError(formEl, inputElement);
+    hideInputError(formEl,inputElement,config);
 }
 
 
@@ -66,9 +66,9 @@ const disableButton = (buttonElement,config) => {
     buttonElement.classList.add("modal__button-inactive");
 }
 
-const resetValidation = (formEl,inputList) => {
+const resetValidation = (formEl,inputList,config) => {
 inputList.forEach((input) => {
-hideInputError(formEl,input);
+hideInputError(formEl,input,config);
 });
 };
 

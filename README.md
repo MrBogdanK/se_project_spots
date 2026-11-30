@@ -18,8 +18,10 @@ The project is an interactive image-sharing website/application. Users going to 
 
 
   ## Project Pitch Video:
-  * [Link to the pitch video](https://drive.google.com/file/d/1FAPEv6BwXC6NX5t9DAsYr55sTDUi1hAH/view?usp=share_link)
+  * [Link to the pitch video 1](https://drive.google.com/file/d/1FAPEv6BwXC6NX5t9DAsYr55sTDUi1hAH/view?usp=share_link)
+  * [Link to the picth video 2](https://www.loom.com/share/2b43801199c742109dbf59bf338f67f5)
 
+ 
 
 
  
