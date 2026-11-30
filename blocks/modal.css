@@ -47,6 +47,25 @@
   gap: 32px;
 }
 
+.modal__label {
+color: rgba(33, 33, 33, 0.7);
+margin-bottom: 32px;
+display: block;
+}
+
+.modal__error {
+display: block;
+color: red;
+font-family: Poppins;
+font-weight: 500;
+font-style: Medium;
+font-size: 16px;
+line-height: 110.00000000000001%;
+letter-spacing: 0%;
+margin-top: 8px;
+
+}
+
 .modal__close-button {
   position: absolute;
   top: 32px;
@@ -83,6 +102,11 @@
   color: #2121214d;
 }
 
+.modal__input_type_error {
+  border: 1px solid rgba(255, 0, 0, 0.6);
+
+}
+
 .modal__submit-button {
   background: #212121;
   width: 156px;
@@ -103,12 +127,18 @@
   background-color: rgba(33, 33, 33, 0.8);
 }
 
+.modal__button-inactive {
+  background-color: grey;
+}
+
+
 .modal__card-image {
   max-width: 80vw;
   max-height: 80vh;
   object-fit: contain;
   display: block;
   border-radius: 8px;
+
   
   
   
@@ -117,6 +147,7 @@
 .modal__container_type_image {
   position: relative;
   background-color: transparent;
+  width: unset;
   
   
 
@@ -142,11 +173,11 @@
 .modal__close-button_type-image {
   position: absolute;
   top: 24px;
-  right: 395px;
+  right: 15px;
   background: none;
   height: 40px;
   width: 40px;
-  border: none;
+  border: none; 
   opacity: 0.4;
   cursor: pointer;
 }
@@ -185,7 +216,7 @@
 
 .modal__close-button_type-image {
   top: -20px;
-  right: 60px;
+  right: 10px;
 }
   
 }

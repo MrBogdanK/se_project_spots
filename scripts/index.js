@@ -25,6 +25,8 @@ const initialCards = [
   }
 ];
 
+let openedModal = null;
+
 const enlargePictureModal = document.querySelector("#enlarge-picture-modal");
 
 const closeButtonTypeImage = enlargePictureModal.querySelector(".modal__close-button_type-image");
@@ -61,6 +63,8 @@ const profileNameEl = document.querySelector(".profile__name");
 const profileDescriptionEl = document.querySelector(".profile__description");
 
 const cardList = document.querySelector (".cards__list");
+
+const elementSubmitButton = newPostModal.querySelector(".modal__submit-button");
 
 
 
@@ -104,10 +108,12 @@ evt.target.classList.toggle("card__like-button_liked");
 
 function openModal(modal) {
   modal.classList.add("modal_is-opened");
+  openedModal = modal;
 }
 
 function closeModal(modal) {
   modal.classList.remove("modal_is-opened");
+  openedModal = null;
 }
 
 function handleNewPostSubmit(evt) {
@@ -116,6 +122,7 @@ function handleNewPostSubmit(evt) {
   const card = getCardElement(newCard);
   cardList.prepend(card);
   evt.target.reset();
+  disableButton(elementSubmitButton,settings);
  
 
   closeModal(newPostModal);
@@ -127,11 +134,26 @@ closeButtonTypeImage.addEventListener("click",function()  {
   closeModal(enlargePictureModal); 
 });
 
+document.addEventListener("keydown", function(evt) 
+{   
+  if (openedModal !==null && evt.key === "Escape") {
+    closeModal(openedModal);
+  }
+ });
+
+
+ document.addEventListener("click", function(evt) {
+  if (evt.target === openedModal) {
+    closeModal(openedModal);
+  }
+});
+
 
 editProfileButton.addEventListener("click", function () {
   editProfileNameInput.value = profileNameEl.textContent;
   editProfileDescriptionInput.value = profileDescriptionEl.textContent;
-
+  //optional , i hope it works
+resetValidation(editProfileForm,[editProfileNameInput,editProfileDescriptionInput])
   openModal(editProfileModal);
 });
 
