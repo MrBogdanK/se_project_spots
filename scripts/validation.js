@@ -30,15 +30,12 @@ const hideInputError = (formEl, inputElement,config) => {
     
 };
 
-const checkInputValidity = (formEl, inputElement,errorMessage,config) => {
+const checkInputValidity = (formEl, inputElement,config) => {
 if (!inputElement.validity.valid) {
     showInputError(formEl,inputElement, inputElement.validationMessage,config);
 } else {
     hideInputError(formEl,inputElement,config);
-}
-
-
-};
+}};
 
 
 
@@ -53,20 +50,21 @@ return inputList.some((input) => {
 
 const toggleButtonState = (inputList,buttonElement,config) => {
  if (hasInvalidInput(inputList)) {
-    disableButton(buttonElement);
-     buttonElement.classList.add("modal__button-inactive");
+    disableButton(buttonElement,config);
+     buttonElement.classList.add(config.inactiveButtonClass);
   } else {
     buttonElement.disabled = false;
-    buttonElement.classList.remove("modal__button-inactive");
+    buttonElement.classList.remove(config.inactiveButtonClass);
   }
  };
 
 const disableButton = (buttonElement,config) => {
     buttonElement.disabled = true;
-    buttonElement.classList.add("modal__button-inactive");
+    buttonElement.classList.add(config.inactiveButtonClass);
 }
 
 const resetValidation = (formEl,inputList,config) => {
+console.log("resetValidation ran");
 inputList.forEach((input) => {
 hideInputError(formEl,input,config);
 });

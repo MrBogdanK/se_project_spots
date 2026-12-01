@@ -165,11 +165,10 @@ closeButtonTypeImage.addEventListener("click", function () {
 editProfileButton.addEventListener("click", function () {
   editProfileNameInput.value = profileNameEl.textContent;
   editProfileDescriptionInput.value = profileDescriptionEl.textContent;
-  //optional , i hope it works
   resetValidation(editProfileForm, [
     editProfileNameInput,
     editProfileDescriptionInput,
-  ]);
+  ],settings);
   openModal(editProfileModal);
 });
 
@@ -187,7 +186,7 @@ newPostCloseButton.addEventListener("click", function () {
 
 function handleEditProfileSubmit(evt) {
   evt.preventDefault();
-  console.log("submitting");
+  evt.target.reset();
 
   profileNameEl.textContent = editProfileNameInput.value;
   profileDescriptionEl.textContent = editProfileDescriptionInput.value;
