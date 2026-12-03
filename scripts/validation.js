@@ -1,15 +1,10 @@
-//to do list closing the modal woth pressing esc key and pressing with cursor on oberlay
-
-// Declaring a configuration object that contains the
-// necessary classes and selectors. 
-const settings = {
+  const settings = {
   formSelector: ".modal__form",
   inputSelector: ".modal__input",
   submitButtonSelector: ".modal__submit-button",
   inactiveButtonClass: "modal__button-inactive",
   inputErrorClass: "modal__input_type_error",
-  errorClass: "modal__error"
-};
+  errorClass: "modal__error" };
 
 
 
@@ -64,10 +59,12 @@ const disableButton = (buttonElement,config) => {
 }
 
 const resetValidation = (formEl,inputList,config) => {
-console.log("resetValidation ran");
+
 inputList.forEach((input) => {
 hideInputError(formEl,input,config);
 });
+const buttonElement = formEl.querySelector(config.submitButtonSelector);
+toggleButtonState(inputList, buttonElement,config);
 };
 
 const setEventListeners = (formEl, config) => {
